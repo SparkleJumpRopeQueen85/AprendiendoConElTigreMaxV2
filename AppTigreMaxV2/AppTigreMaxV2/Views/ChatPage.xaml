@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppTigreMaxV2.Views.ChatPage"
+             xmlns:vm="clr-namespace:AppTigreMaxV2.ViewModels"
+             xmlns:models="clr-namespace:SharedResources.Models;assembly=SharedResources"
+             x:DataType="vm:ChatViewModel"
+             BackgroundColor="{StaticResource PageBackground}">
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+            <Border StrokeShape="RoundRectangle 20"
+                    WidthRequest="40" HeightRequest="40">
+                <Image Source="user_placeholder.png" Aspect="AspectFill" />
+            </Border>
+            <VerticalStackLayout VerticalOptions="Center">
+                <Label Text="{Binding OtherUser.FullName}"
+                       TextColor="White" FontFamily="OpenSansSemibold"
+                       FontSize="15" />
+                <Label Text="{Binding CurrentTutoring.Subject.Name}"
+                       TextColor="#CCCCFF" FontSize="12" />
+            </VerticalStackLayout>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <Grid RowDefinitions="*,Auto">
+        <!-- Mensajes -->
+        <CollectionView Grid.Row="0"
+                        ItemsSource="{Binding Messages}"
+                        Margin="0,8">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:MessageModel">
+                    <VerticalStackLayout Padding="12,4">
+                        <!-- Timestamp por día (simplificado) -->
+                        <Border BackgroundColor="{StaticResource InputBackground}"
+                                StrokeShape="RoundRectangle 12"
+                                HorizontalOptions="Center"
+                                Padding="10,4"
+                                Margin="0,4">
+                            <Label Text="{Binding SentAt, StringFormat='{0:hh:mm tt}'}"
+                                   FontSize="11"
+                                   TextColor="{StaticResource TextSecondary}" />
+                        </Border>
+                        <!-- Burbuja -->
+                        <Border StrokeShape="RoundRectangle 18"
+                                Padding="14,10"
+                                MaximumWidthRequest="280">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border"
+                                             Binding="{Binding SenderId}"
+                                             Value="0">
+                                    <Setter Property="BackgroundColor"
+                                            Value="{StaticResource InputBackground}" />
+                                    <Setter Property="HorizontalOptions" Value="Start" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label Text="{Binding Content}"
+                                   FontSize="14"
+                                   TextColor="{StaticResource TextPrimary}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Input de mensaje -->
+        <Border Grid.Row="1"
+                BackgroundColor="White"
+                StrokeShape="RoundRectangle 0"
+                Padding="12,10"
+                Stroke="#E5E7EB"
+                StrokeThickness="1">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Border Grid.Column="0"
+                        BackgroundColor="{StaticResource PageBackground}"
+                        StrokeShape="RoundRectangle 24"
+                        Padding="14,0">
+                    <Entry Placeholder="Escribe tu mensaje..."
+                           Text="{Binding NewMessage}"
+                           BackgroundColor="Transparent"
+                           HeightRequest="44" />
+                </Border>
+                <Button Grid.Column="1"
+                        Text="›"
+                        FontSize="22"
+                        Command="{Binding SendMessageCommand}"
+                        BackgroundColor="{StaticResource PrimaryBlue}"
+                        TextColor="White"
+                        CornerRadius="22"
+                        WidthRequest="44" HeightRequest="44"
+                        Padding="0" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

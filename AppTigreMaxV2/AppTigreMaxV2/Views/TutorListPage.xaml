@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppTigreMaxV2.Views.TutorListPage"
+             xmlns:vm="clr-namespace:AppTigreMaxV2.ViewModels"
+             x:DataType="vm:TutorListViewModel"
+             Title="Agendar asesoría"
+             BackgroundColor="{StaticResource PageBackground}">
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,280">
+
+        <!-- Barra de búsqueda + resultados -->
+        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                             Padding="16,12" BackgroundColor="White" Spacing="10">
+            <Button Text="‹ Regresar" Command="{Binding GoBackCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource PrimaryBlue}"
+                    HorizontalOptions="Start" Padding="0" FontSize="15" />
+            <Border BackgroundColor="{StaticResource PageBackground}"
+                    StrokeShape="RoundRectangle 24"
+                    Stroke="{StaticResource InputBackground}"
+                    StrokeThickness="1" Padding="14,0">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                    <Label Grid.Column="0" Text="🔍" FontSize="16"
+                           VerticalOptions="Center" />
+                    <Label Grid.Column="1"
+                           Text="{Binding SubjectName}"
+                           FontSize="15"
+                           FontFamily="OpenSansSemibold"
+                           VerticalOptions="Center"
+                           Margin="0,14" />
+                </Grid>
+            </Border>
+            <Label FontSize="13" TextColor="{StaticResource TextSecondary}">
+                <Label.Text>
+                    <MultiBinding StringFormat="{}{0} tutores de {1} encontrados">
+                        <Binding Path="TotalCount" />
+                        <Binding Path="SubjectName" />
+                    </MultiBinding>
+                </Label.Text>
+            </Label>
+        </VerticalStackLayout>
+
+        <!-- Lista de tutores -->
+        <CollectionView Grid.Row="1" Grid.Column="0"
+                        ItemsSource="{Binding Tutors}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:TutorDisplayModel">
+                    <Border Padding="16" Margin="12,6"
+                            BackgroundColor="White"
+                            StrokeShape="RoundRectangle 12"
+                            Stroke="Transparent">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <Border Grid.Column="0"
+                                    StrokeShape="RoundRectangle 35"
+                                    WidthRequest="70" HeightRequest="70">
+                                <Image Source="user_placeholder.png" Aspect="AspectFill" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding Tutor.FullName}"
+                                       FontFamily="OpenSansSemibold" FontSize="17" />
+                                <HorizontalStackLayout Spacing="4">
+                                    <Label Text="⭐⭐⭐⭐⭐" FontSize="14"
+                                           TextColor="{StaticResource StarColor}" />
+                                    <Label Text="{Binding AverageRating, StringFormat='{0:F0}'}"
+                                           FontFamily="OpenSansSemibold" FontSize="14" />
+                                    <Label Text="{Binding ReviewCount, StringFormat='({0})'}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource TextSecondary}" />
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Tutor.FullName,
+                                           StringFormat='Tengo experiencia en materias de ciencias exactas.'}"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextSecondary}"
+                                       MaxLines="2" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="2"
+                                    Text="Agendar"
+                                    BackgroundColor="{StaticResource PrimaryBlue}"
+                                    TextColor="White" CornerRadius="16"
+                                    FontSize="12" Padding="12,8"
+                                    VerticalOptions="Center"
+                                    Command="{Binding Source={RelativeSource
+                                        AncestorType={x:Type vm:TutorListViewModel}},
+                                        Path=SelectTutorCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Panel de filtros -->
+        <Border Grid.Row="1" Grid.Column="1"
+                BackgroundColor="{StaticResource PrimaryBlue}"
+                Padding="16">
+            <ScrollView>
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Filtros de búsqueda"
+                           TextColor="White" FontFamily="OpenSansSemibold"
+                           FontSize="16" />
+
+                    <Label Text="Hora:" TextColor="White"
+                           FontFamily="OpenSansSemibold" />
+                    <Label Text="6:00 am — 12:00 am"
+                           TextColor="White" FontSize="13"
+                           HorizontalOptions="Center" />
+                    <Slider Minimum="6" Maximum="24" Value="12"
+                            ThumbColor="White"
+                            MinimumTrackColor="White"
+                            MaximumTrackColor="#7B93D4" />
+
+                    <Label Text="Disponibilidad:"
+                           TextColor="White" FontFamily="OpenSansSemibold" />
+                    <VerticalStackLayout Spacing="6">
+                        <HorizontalStackLayout Spacing="8">
+                            <CheckBox Color="White"
+                                      IsChecked="{Binding FilterMonday}" />
+                            <Label Text="Lunes" TextColor="White" FontSize="14"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="8">
+                            <CheckBox Color="White"
+                                      IsChecked="{Binding FilterTuesday}" />
+                            <Label Text="Martes" TextColor="White" FontSize="14"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="8">
+                            <CheckBox Color="White"
+                                      IsChecked="{Binding FilterWednesday}" />
+                            <Label Text="Miércoles" TextColor="White" FontSize="14"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="8">
+                            <CheckBox Color="White"
+                                      IsChecked="{Binding FilterThursday}" />
+                            <Label Text="Jueves" TextColor="White" FontSize="14"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="8">
+                            <CheckBox Color="White"
+                                      IsChecked="{Binding FilterFriday}" />
+                            <Label Text="Viernes" TextColor="White" FontSize="14"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="8">
+                            <CheckBox Color="White"
+                                      IsChecked="{Binding FilterSaturday}" />
+                            <Label Text="Sábado" TextColor="White" FontSize="14"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="8">
+                            <CheckBox Color="White"
+                                      IsChecked="{Binding FilterSunday}" />
+                            <Label Text="Domingo" TextColor="White" FontSize="14"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <Button Text="Aplicar"
+                            Command="{Binding ApplyFiltersCommand}"
+                            BackgroundColor="{StaticResource PrimaryBlueDark}"
+                            TextColor="White" CornerRadius="20"
+                            HeightRequest="44" />
+                </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
+</ContentPage>

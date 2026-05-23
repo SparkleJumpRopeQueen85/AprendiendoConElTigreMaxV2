@@ -1,3 +1,7 @@
 <Solution>
-  <Project Path="AppTigreMaxV2/AppTigreMaxV2.csproj" />
+  <Project Path="AppTigreMaxV2/AppTigreMaxV2.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="MigrationApp/MigrationApp.csproj" />
+  <Project Path="SharedResources/SharedResources.csproj" />
 </Solution>

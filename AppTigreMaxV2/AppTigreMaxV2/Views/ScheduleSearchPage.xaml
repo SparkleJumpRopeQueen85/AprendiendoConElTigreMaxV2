@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppTigreMaxV2.Views.ScheduleSearchPage"
+             xmlns:vm="clr-namespace:AppTigreMaxV2.ViewModels"
+             xmlns:models="clr-namespace:SharedResources.Models;assembly=SharedResources"
+             x:DataType="vm:ScheduleSearchViewModel"
+             Title="Agendar asesoría"
+             BackgroundColor="{StaticResource PageBackground}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <Label Text="Comience buscando una materia o asesor"
+                   FontFamily="OpenSansSemibold" FontSize="20"
+                   TextColor="{StaticResource TextPrimary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- Búsqueda -->
+            <Border BackgroundColor="White" StrokeShape="RoundRectangle 30"
+                    Stroke="{StaticResource InputBackground}" StrokeThickness="1.5"
+                    Padding="14,0">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                    <Label Grid.Column="0" Text="🔍" FontSize="18"
+                           VerticalOptions="Center" />
+                    <Entry Grid.Column="1"
+                           Placeholder="Buscar materia o asesor"
+                           Text="{Binding SearchQuery}"
+                           BackgroundColor="Transparent"
+                           HeightRequest="50"
+                           ReturnCommand="{Binding SearchCommand}" />
+                </Grid>
+            </Border>
+
+            <Label Text="O seleccione el departamento y materia a continuación"
+                   FontSize="15"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- Columnas: Licenciatura | Materia -->
+            <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="8">
+                <!-- Licenciatura -->
+                <VerticalStackLayout Grid.Column="0" Spacing="0">
+                    <Border BackgroundColor="{StaticResource PrimaryBlue}"
+                            StrokeShape="RoundRectangle 10 10 0 0"
+                            Stroke="Transparent" Padding="12,10">
+                        <Label Text="Licenciatura"
+                               TextColor="White" FontFamily="OpenSansSemibold"
+                               HorizontalOptions="Center" />
+                    </Border>
+                    <CollectionView ItemsSource="{Binding Departments}"
+                                    SelectionMode="Single"
+                                    SelectedItem="{Binding SelectedDepartment}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:DepartmentModel">
+                                <Border Padding="12,14"
+                                        BackgroundColor="White"
+                                        StrokeShape="RoundRectangle 0"
+                                        Stroke="#E5E7EB" StrokeThickness="0.5">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="14"
+                                           TextColor="{StaticResource PrimaryBlue}" />
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Flecha -->
+                <Label Grid.Column="1" Text="›" FontSize="36"
+                       TextColor="{StaticResource PrimaryBlue}"
+                       VerticalOptions="Center" />
+
+                <!-- Materia -->
+                <VerticalStackLayout Grid.Column="2" Spacing="0">
+                    <Border BackgroundColor="{StaticResource PrimaryBlue}"
+                            StrokeShape="RoundRectangle 10 10 0 0"
+                            Stroke="Transparent" Padding="12,10">
+                        <Label Text="Materia"
+                               TextColor="White" FontFamily="OpenSansSemibold"
+                               HorizontalOptions="Center" />
+                    </Border>
+                    <Border BackgroundColor="White"
+                            StrokeShape="RoundRectangle 0"
+                            Stroke="#E5E7EB" StrokeThickness="0.5"
+                            Padding="10,6">
+                        <Entry Placeholder="Buscar materia..."
+                               BackgroundColor="Transparent"
+                               HeightRequest="36" FontSize="13" />
+                    </Border>
+                    <CollectionView ItemsSource="{Binding Subjects}"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:SubjectModel">
+                                <Border Padding="12,14"
+                                        BackgroundColor="White"
+                                        StrokeShape="RoundRectangle 0"
+                                        Stroke="#E5E7EB" StrokeThickness="0.5">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="14"
+                                           TextColor="{StaticResource PrimaryBlue}">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource
+                                                    AncestorType={x:Type vm:ScheduleSearchViewModel}},
+                                                    Path=SelectSubjectCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

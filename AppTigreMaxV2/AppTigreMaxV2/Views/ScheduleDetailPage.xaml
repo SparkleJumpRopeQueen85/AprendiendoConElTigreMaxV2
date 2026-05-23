@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppTigreMaxV2.Views.ScheduleDetailPage"
+             xmlns:vm="clr-namespace:AppTigreMaxV2.ViewModels"
+             xmlns:models="clr-namespace:SharedResources.Models;assembly=SharedResources"
+             x:DataType="vm:ScheduleDetailViewModel"
+             Title="Agendar asesoría"
+             BackgroundColor="{StaticResource PageBackground}">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+            <Button Text="‹ Regresar" Command="{Binding GoBackCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource PrimaryBlue}"
+                    HorizontalOptions="Start" Padding="0" FontSize="15" />
+
+            <!-- Card del tutor -->
+            <Border BackgroundColor="White" StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent" Padding="16">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <Border Grid.Column="0" StrokeShape="RoundRectangle 40"
+                            WidthRequest="80" HeightRequest="80">
+                        <Image Source="user_placeholder.png" Aspect="AspectFill" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4"
+                                         VerticalOptions="Center">
+                        <Label Text="{Binding Tutor.FullName}"
+                               FontFamily="OpenSansSemibold" FontSize="18" />
+                        <HorizontalStackLayout Spacing="4">
+                            <Label Text="⭐⭐⭐⭐⭐"
+                                   TextColor="{StaticResource StarColor}" FontSize="14" />
+                            <Label Text="5" FontFamily="OpenSansSemibold" FontSize="14" />
+                        </HorizontalStackLayout>
+                        <Label Text="Tengo experiencia en materias de ciencias exactas."
+                               FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Selección de materia -->
+            <Border BackgroundColor="White" StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent" Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Selección de materia"
+                           FontFamily="OpenSansSemibold" FontSize="16" />
+                    <CollectionView ItemsSource="{Binding TutorSubjects}"
+                                    SelectionMode="Single"
+                                    SelectedItem="{Binding SelectedSubject}">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="8" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:SubjectModel">
+                                <Border Padding="14,8" StrokeShape="RoundRectangle 20"
+                                        Stroke="{StaticResource PrimaryBlue}"
+                                        BackgroundColor="Transparent">
+                                    <Label Text="{Binding Name}"
+                                           TextColor="{StaticResource PrimaryBlue}"
+                                           FontSize="13" />
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Selección de día y hora -->
+            <Border BackgroundColor="White" StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Selección de día y hora"
+                           FontFamily="OpenSansSemibold" FontSize="16" />
+                    <DatePicker Date="{Binding SelectedDate}"
+                                MinimumDate="{Binding MinDate}"
+                                Format="dddd, dd MMMM yyyy"
+                                FontSize="14" />
+                    <Label Text="{Binding SelectedSubject.Name}"
+                           FontFamily="OpenSansSemibold" FontSize="15"
+                           TextColor="{StaticResource PrimaryBlue}" />
+                    <Picker ItemsSource="{Binding TimeSlots}"
+                            ItemDisplayBinding="{Binding Label}"
+                            SelectedItem="{Binding SelectedTimeSlot}"
+                            Title="Seleccionar horario"
+                            FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Selección de lugar -->
+            <Border BackgroundColor="White" StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent" Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Selección de lugar"
+                           FontFamily="OpenSansSemibold" FontSize="16" />
+                    <CollectionView ItemsSource="{Binding Places}"
+                                    SelectionMode="Single"
+                                    SelectedItem="{Binding SelectedPlace}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:PlaceModel">
+                                <HorizontalStackLayout Spacing="10" Padding="4,6">
+                                    <RadioButton Content="{Binding Name}"
+                                                 GroupName="Place" />
+                                </HorizontalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Continuar"
+                    Command="{Binding ContinueCommand}"
+                    BackgroundColor="{StaticResource PrimaryBlue}"
+                    TextColor="White" CornerRadius="26"
+                    HeightRequest="52"
+                    FontFamily="OpenSansSemibold"
+                    Margin="0,8,0,20" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

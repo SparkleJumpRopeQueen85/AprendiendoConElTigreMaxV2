@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppTigreMaxV2.Views.TutoringAdminPage"
+             xmlns:vm="clr-namespace:AppTigreMaxV2.ViewModels"
+             xmlns:models="clr-namespace:SharedResources.Models;assembly=SharedResources"
+             x:DataType="vm:TutoringAdminViewModel"
+             Title="Asesorías"
+             BackgroundColor="{StaticResource PageBackground}">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Asesorías confirmadas -->
+            <Border BackgroundColor="White" StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent" Padding="0">
+                <VerticalStackLayout>
+                    <HorizontalStackLayout Padding="16,14" Spacing="8">
+                        <Ellipse Fill="{StaticResource OrangeDot}"
+                                 WidthRequest="10" HeightRequest="10"
+                                 VerticalOptions="Center" />
+                        <Label Text="Asesorías confirmadas"
+                               FontFamily="OpenSansSemibold" FontSize="15" />
+                    </HorizontalStackLayout>
+                    <BoxView HeightRequest="1" Color="#F0F0F0" />
+                    <CollectionView ItemsSource="{Binding ConfirmedTutorings}"
+                                    EmptyView="No tienes ninguna asesoría confirmada">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:TutoringModel">
+                                <Border Padding="14,12" Margin="8,4"
+                                        BackgroundColor="#F9FAFB"
+                                        StrokeShape="RoundRectangle 10">
+                                    <VerticalStackLayout Spacing="10">
+                                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                            <Image Grid.Column="0" Source="user_placeholder.png"
+                                                   WidthRequest="50" HeightRequest="50" />
+                                            <VerticalStackLayout Grid.Column="1" Spacing="2"
+                                                                 VerticalOptions="Center">
+                                                <Label Text="{Binding Tutor.FullName}"
+                                                       FontFamily="OpenSansSemibold" FontSize="15" />
+                                                <Label Text="{Binding Subject.Name}"
+                                                       FontFamily="OpenSansSemibold"
+                                                       TextColor="{StaticResource PrimaryBlue}"
+                                                       FontSize="13" />
+                                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4">
+                                                    <Label Grid.Column="0"
+                                                           Text="{Binding ScheduledDate,
+                                                               StringFormat='{0:ddd dd/MM}'}"
+                                                           FontSize="11"
+                                                           TextColor="{StaticResource TextSecondary}" />
+                                                    <Label Grid.Column="1"
+                                                           Text="{Binding StartTime,
+                                                               StringFormat='{0:hh\\:mm}'}"
+                                                           FontSize="11"
+                                                           TextColor="{StaticResource TextSecondary}" />
+                                                    <Label Grid.Column="2"
+                                                           Text="{Binding Place.Name}"
+                                                           FontSize="11"
+                                                           TextColor="{StaticResource TextSecondary}" />
+                                                </Grid>
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                            <Button Grid.Column="0" Text="Chat"
+                                                    BackgroundColor="{StaticResource ButtonGreenDark}"
+                                                    TextColor="White" CornerRadius="16"
+                                                    FontSize="12" HeightRequest="36"
+                                                    Command="{Binding Source={RelativeSource
+                                                        AncestorType={x:Type vm:TutoringAdminViewModel}},
+                                                        Path=GoToChatCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                            <Button Grid.Column="1" Text="Cancelar"
+                                                    BackgroundColor="{StaticResource ButtonRed}"
+                                                    TextColor="White" CornerRadius="16"
+                                                    FontSize="12" HeightRequest="36"
+                                                    Command="{Binding Source={RelativeSource
+                                                        AncestorType={x:Type vm:TutoringAdminViewModel}},
+                                                        Path=CancelTutoringCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                            <Button Grid.Column="2" Text="Iniciar"
+                                                    BackgroundColor="{StaticResource ButtonGreen}"
+                                                    TextColor="White" CornerRadius="16"
+                                                    FontSize="12" HeightRequest="36"
+                                                    Command="{Binding Source={RelativeSource
+                                                        AncestorType={x:Type vm:TutoringAdminViewModel}},
+                                                        Path=StartTutoringCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Asesorías en curso -->
+            <Border BackgroundColor="White" StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent" Padding="0">
+                <VerticalStackLayout>
+                    <HorizontalStackLayout Padding="16,14" Spacing="8">
+                        <Ellipse Fill="{StaticResource BlueDot}"
+                                 WidthRequest="10" HeightRequest="10"
+                                 VerticalOptions="Center" />
+                        <Label Text="Asesorías en curso"
+                               FontFamily="OpenSansSemibold" FontSize="15" />
+                    </HorizontalStackLayout>
+                    <BoxView HeightRequest="1" Color="#F0F0F0" />
+                    <CollectionView ItemsSource="{Binding InProgressTutorings}"
+                                    EmptyView="No tienes ninguna asesoría en curso">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:TutoringModel">
+                                <Border Padding="14,12" Margin="8,4"
+                                        BackgroundColor="#F0FFF4"
+                                        StrokeShape="RoundRectangle 10">
+                                    <VerticalStackLayout Spacing="10">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                            <Image Grid.Column="0" Source="user_placeholder.png"
+                                                   WidthRequest="50" HeightRequest="50" />
+                                            <VerticalStackLayout Grid.Column="1" Spacing="2"
+                                                                 VerticalOptions="Center">
+                                                <Label Text="{Binding Tutor.FullName}"
+                                                       FontFamily="OpenSansSemibold" FontSize="15" />
+                                                <Label Text="{Binding Subject.Name}"
+                                                       TextColor="{StaticResource ButtonGreen}"
+                                                       FontSize="13" />
+                                                <Label Text="{Binding Place.Name}"
+                                                       FontSize="12"
+                                                       TextColor="{StaticResource TextSecondary}" />
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="2"
+                                                   Text="● En curso"
+                                                   TextColor="{StaticResource ButtonGreen}"
+                                                   FontSize="12"
+                                                   VerticalOptions="Start" />
+                                        </Grid>
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                            <Button Grid.Column="0" Text="Chat"
+                                                    BackgroundColor="{StaticResource ButtonGreenDark}"
+                                                    TextColor="White" CornerRadius="16"
+                                                    FontSize="12" HeightRequest="36"
+                                                    Command="{Binding Source={RelativeSource
+                                                        AncestorType={x:Type vm:TutoringAdminViewModel}},
+                                                        Path=GoToChatCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                            <Button Grid.Column="1" Text="Finalizar"
+                                                    BackgroundColor="{StaticResource ButtonRed}"
+                                                    TextColor="White" CornerRadius="16"
+                                                    FontSize="12" HeightRequest="36"
+                                                    Command="{Binding Source={RelativeSource
+                                                        AncestorType={x:Type vm:TutoringAdminViewModel}},
+                                                        Path=FinalizeTutoringCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

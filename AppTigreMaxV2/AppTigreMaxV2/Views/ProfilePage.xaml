@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppTigreMaxV2.Views.ProfilePage"
+             xmlns:vm="clr-namespace:AppTigreMaxV2.ViewModels"
+             x:DataType="vm:ProfileViewModel"
+             Title="Mi Perfil"
+             BackgroundColor="{StaticResource PageBackground}">
+    <Shell.TitleView>
+        <Label Text="Mi Perfil" TextColor="White"
+               FontFamily="OpenSansSemibold" FontSize="18"
+               VerticalOptions="Center" Margin="8,0" />
+    </Shell.TitleView>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16"
+                             HorizontalOptions="Center"
+                             MaximumWidthRequest="500">
+
+            <!-- Foto de perfil -->
+            <Border StrokeShape="RoundRectangle 100"
+                    Stroke="{StaticResource PrimaryBlue}"
+                    StrokeThickness="3"
+                    WidthRequest="120" HeightRequest="120"
+                    HorizontalOptions="Center">
+                <Image Source="{Binding ProfileImage}"
+                       Aspect="AspectFill"
+                       WidthRequest="120" HeightRequest="120" />
+            </Border>
+
+            <Button Text="Cambiar foto de perfil"
+                    Command="{Binding PickPhotoCommand}"
+                    BackgroundColor="{StaticResource PrimaryBlue}"
+                    TextColor="White"
+                    CornerRadius="20"
+                    HeightRequest="42"
+                    HorizontalOptions="Center"
+                    WidthRequest="220" />
+
+            <!-- Card info -->
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 16"
+                    Stroke="Transparent"
+                    Padding="20">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Nombre completo"
+                           FontFamily="OpenSansSemibold"
+                           TextColor="{StaticResource TextSecondary}"
+                           FontSize="12" />
+                    <Entry Text="{Binding FullName}"
+                           IsReadOnly="{Binding IsEditing,
+                               Converter={StaticResource InverseBoolConverter}}"
+                           BackgroundColor="{StaticResource InputBackground}"
+                           TextColor="{StaticResource TextPrimary}"
+                           HeightRequest="48">
+                        <Entry.Triggers>
+                            <DataTrigger TargetType="Entry"
+                                         Binding="{Binding IsEditing}" Value="True">
+                                <Setter Property="BackgroundColor"
+                                        Value="{StaticResource InputBackground}" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Entry"
+                                         Binding="{Binding IsEditing}" Value="False">
+                                <Setter Property="BackgroundColor" Value="Transparent" />
+                            </DataTrigger>
+                        </Entry.Triggers>
+                    </Entry>
+
+                    <Label Text="Correo electrónico"
+                           FontFamily="OpenSansSemibold"
+                           TextColor="{StaticResource TextSecondary}"
+                           FontSize="12" />
+                    <Entry Text="{Binding Email}"
+                           IsReadOnly="True"
+                           BackgroundColor="Transparent"
+                           TextColor="{StaticResource TextSecondary}"
+                           HeightRequest="48" />
+
+                    <Label Text="Teléfono"
+                           FontFamily="OpenSansSemibold"
+                           TextColor="{StaticResource TextSecondary}"
+                           FontSize="12" />
+                    <Entry Text="{Binding Phone}"
+                           Keyboard="Telephone"
+                           IsReadOnly="{Binding IsEditing,
+                               Converter={StaticResource InverseBoolConverter}}"
+                           TextColor="{StaticResource TextPrimary}"
+                           HeightRequest="48">
+                        <Entry.Triggers>
+                            <DataTrigger TargetType="Entry"
+                                         Binding="{Binding IsEditing}" Value="True">
+                                <Setter Property="BackgroundColor"
+                                        Value="{StaticResource InputBackground}" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Entry"
+                                         Binding="{Binding IsEditing}" Value="False">
+                                <Setter Property="BackgroundColor" Value="Transparent" />
+                            </DataTrigger>
+                        </Entry.Triggers>
+                    </Entry>
+
+                    <Label>
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Rol: " FontFamily="OpenSansSemibold" />
+                                <Span Text="{Binding IsTutor, StringFormat='{0:Tutor|Estudiante}'}"
+                                      TextColor="{StaticResource PrimaryBlue}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botones editar/guardar -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        Text="{Binding IsEditing, StringFormat='{0:Cancelar|Editar perfil}'}"
+                        Command="{Binding ToggleEditCommand}"
+                        BackgroundColor="{StaticResource TextSecondary}"
+                        TextColor="White" CornerRadius="20" HeightRequest="46" />
+                <Button Grid.Column="1"
+                        Text="Guardar"
+                        Command="{Binding SaveProfileCommand}"
+                        BackgroundColor="{StaticResource ButtonGreen}"
+                        TextColor="White" CornerRadius="20" HeightRequest="46"
+                        IsVisible="{Binding IsEditing}" />
+            </Grid>
+
+            <!-- Opciones de cuenta -->
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 16"
+                    Stroke="Transparent"
+                    Padding="20">
+                <VerticalStackLayout Spacing="0">
+                    <Button Text="Cambiar a modo tutor"
+                            Command="{Binding SwitchModeCommand}"
+                            BackgroundColor="Transparent"
+                            TextColor="{StaticResource PrimaryBlue}"
+                            HorizontalOptions="Start"
+                            FontSize="15" />
+                    <BoxView HeightRequest="1" Color="#E5E7EB" />
+                    <Button Text="Cerrar sesión"
+                            Command="{Binding LogoutCommand}"
+                            BackgroundColor="Transparent"
+                            TextColor="{StaticResource ButtonRed}"
+                            HorizontalOptions="Start"
+                            FontSize="15" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
